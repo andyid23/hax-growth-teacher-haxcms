@@ -100,7 +100,7 @@ export function renderEcosystemFragment(data, opts = {}) {
 <p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di kiri; cabang atas = siswa, cabang bawah = tugas. Klik simpul untuk rincian (skor, status, tugas yang belum dikerjakan, umpan balik). Garis penuh = ada siswa yang mengumpulkan; garis putus-putus = belum ada submission sama sekali.</p>
 
 <div class="kg-eco">
-<ecosystem-web src="${esc(src)}" web="${esc(webId)}" node="kelas" data-layout="side" site-nav>
+<ecosystem-web src="${esc(src)}" web="${esc(webId)}" node="kelas" data-layout="below" site-nav>
   <nav slot="menu" class="sitemenu" aria-label="Site menu"><site-menu dark-mode></site-menu></nav>
 </ecosystem-web>
 </div>
