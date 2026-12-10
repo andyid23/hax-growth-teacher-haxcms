@@ -88,6 +88,22 @@
         "images": [],
         "videos": []
       }
+    },
+    {
+      "id": "item-01c86e5b-8828-4ba8-bdb5-4a3083d8304f",
+      "indent": 0,
+      "location": "pages/item-01c86e5b-8828-4ba8-bdb5-4a3083d8304f/index.html",
+      "slug": "ekosistem-kelas-tess",
+      "order": 0,
+      "parent": null,
+      "title": "Peta Ekosistem — Tess",
+      "description": "",
+      "metadata": {
+        "created": 1796925674,
+        "updated": 1796925674,
+        "images": [],
+        "videos": []
+      }
     }
   ]
 }
