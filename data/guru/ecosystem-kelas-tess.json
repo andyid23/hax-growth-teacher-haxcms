@@ -4,7 +4,7 @@
   ],
   "webs": {
     "kelas-tess": {
-      "mmd": "flowchart TD\n  kelas[\"Tess\"]\n  s1[\"1. Andy Yulianto\"]\n  kelas --- s1\n  s2[\"2. Andy Yulianto\"]\n  kelas --- s2\n  s3[\"3. blok mtwit\"]\n  kelas --- s3\n  t1[\"T1: tes nilai via api\"]\n  t2[\"T2: no absesn, nama, kelas\"]\n  t3[\"T3: tesss\"]\n  t4[\"T4: jkjkjk\"]\n  s1 -.-> t1\n  s1 -.-> t2\n  s1 -.-> t3\n  s1 --> t4\n  s2 -.-> t1\n  s2 -.-> t2\n  s2 -.-> t3\n  s2 -.-> t4\n  s3 --> t1\n  s3 -.-> t2\n  s3 -.-> t3\n  s3 --> t4",
+      "mmd": "flowchart LR\n  kelas[\"Tess\"]\n  s1[\"1. Andy Yulianto\"]\n  kelas ==> s1\n  s2[\"2. Andy Yulianto\"]\n  kelas ==> s2\n  s3[\"3. blok mtwit\"]\n  kelas ==> s3\n  t1[\"T1: tes nilai via api\"]\n  t2[\"T2: no absesn, nama, kelas\"]\n  t3[\"T3: tesss\"]\n  t4[\"T4: jkjkjk\"]\n  s1 -.-> t1\n  s1 -.-> t2\n  s1 -.-> t3\n  s1 --> t4\n  s2 -.-> t1\n  s2 -.-> t2\n  s2 -.-> t3\n  s2 -.-> t4\n  s3 --> t1\n  s3 -.-> t2\n  s3 -.-> t3\n  s3 --> t4",
       "json": {
         "meta": {
           "name": "Ekosistem Tess",

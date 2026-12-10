@@ -13,7 +13,7 @@ export function buildEcosystem(data, opts = {}) {
   const tugas = data.tugas || [];
   const siswa = data.siswa || [];
   const nodes = {};
-  const lines = ['flowchart TD', `  kelas["${k.nama || 'Kelas'}"]`];
+  const lines = ['flowchart LR', `  kelas["${k.nama || 'Kelas'}"]`];
 
   nodes.kelas = {
     desc: `Kelas ${k.nama || ''} (ID ${k.id || '-'}) — guru ${k.guru || '-'} · ${siswa.length} siswa · ${tugas.length} tugas · rata-rata ${data.ringkasan?.rataKelas ?? '-'}`,
@@ -22,8 +22,8 @@ export function buildEcosystem(data, opts = {}) {
 
   siswa.forEach((s, i) => {
     const id = 's' + (i + 1);
-    lines.push(`  ${id}["${esc(s.absen)}. ${short(s.nama, 30)}"]`);
-    lines.push(`  kelas --- ${id}`);
+    lines.push(`  ${id}["${esc(s.absen)}. ${short(s.nama, 22)}"]`);
+    lines.push(`  kelas ==> ${id}`);
     nodes[id] = {
       desc: `Absen ${s.absen} · ${s.nama} · skor ${s.skor === null ? '-' : s.skor} (${s.level}) · ${s.status} · selesai ${s.selesai} · menunggu review ${s.menunggu}` +
         ((s.belum || []).length ? `\nBelum mengerjakan: ${s.belum.join(', ')}` : '') +
@@ -89,11 +89,19 @@ export function renderEcosystemFragment(data, opts = {}) {
   const webId = opts.webId || (k.slug || 'kelas');
   const src = opts.src || `../../data/guru/ecosystem-${k.slug || 'kelas'}.json`;
   return `<h2>Peta Ekosistem — ${esc(k.nama || 'Kelas')}</h2>
-<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di tengah, siswa dan tugas sebagai simpul. Klik simpul untuk rincian; garis tebal = sudah dinilai, garis putus-putus = belum dinilai/belum mengumpulkan.</p>
+<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di kiri, siswa dan tugas sebagai simpul. Klik simpul untuk rincian. Garis ganda (==&gt;) = terdaftar di kelas; panah penuh (→) = tugas sudah dinilai; panah putus-putus = belum dinilai/belum mengumpulkan.</p>
 
+<div class="kg-eco">
 <ecosystem-web src="${esc(src)}" web="${esc(webId)}" node="kelas" data-layout="side" site-nav>
   <nav slot="menu" class="sitemenu" aria-label="Site menu"><site-menu dark-mode></site-menu></nav>
 </ecosystem-web>
+</div>
+
+<style>
+.kg-eco{width:100%;min-height:620px;margin:18px 0}
+.kg-eco ecosystem-web{display:block;width:100%;height:620px}
+@media (max-width:700px){.kg-eco,.kg-eco ecosystem-web{height:760px}}
+</style>
 
 <script>
 (function () {

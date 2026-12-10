@@ -1,9 +1,17 @@
 <h2>Peta Ekosistem — Tess</h2>
-<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di tengah, siswa dan tugas sebagai simpul. Klik simpul untuk rincian; garis tebal = sudah dinilai, garis putus-putus = belum dinilai/belum mengumpulkan.</p>
+<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di kiri, siswa dan tugas sebagai simpul. Klik simpul untuk rincian. Garis ganda (==&gt;) = terdaftar di kelas; panah penuh (→) = tugas sudah dinilai; panah putus-putus = belum dinilai/belum mengumpulkan.</p>
 
+<div class="kg-eco">
 <ecosystem-web src="../../data/guru/ecosystem-kelas-tess.json" web="kelas-tess" node="kelas" data-layout="side" site-nav>
   <nav slot="menu" class="sitemenu" aria-label="Site menu"><site-menu dark-mode></site-menu></nav>
 </ecosystem-web>
+</div>
+
+<style>
+.kg-eco{width:100%;min-height:620px;margin:18px 0}
+.kg-eco ecosystem-web{display:block;width:100%;height:620px}
+@media (max-width:700px){.kg-eco,.kg-eco ecosystem-web{height:760px}}
+</style>
 
 <script>
 (function () {
