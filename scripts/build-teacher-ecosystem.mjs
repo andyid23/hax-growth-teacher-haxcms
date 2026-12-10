@@ -35,10 +35,20 @@ export function buildEcosystem(data, opts = {}) {
   tugas.forEach((t, i) => {
     const id = 't' + (i + 1);
     lines.push(`  ${id}["T${i + 1}"]`);
+    const masuk = siswa.filter((s) => {
+      const tt = (s.tugas || [])[t.idx];
+      return tt && tt.target && tt.state !== null && tt.state >= 1;
+    }).length;
+    lines.push(masuk > 0 ? `  kelas --> ${id}` : `  kelas -.-> ${id}`);
     nodes[id] = {
-      desc: `Tugas ${i + 1}: ${t.judul} · ${t.assigneeMode} · status ${t.state || '-'}${t.due ? ' · due ' + t.due : ''}`,
+      desc: `Tugas ${i + 1}: ${t.judul} · ${t.assigneeMode} · status ${t.state || '-'}` +
+        `\n${masuk}/${siswa.length} siswa sudah mengumpulkan` +
+        (masuk < siswa.length ? ` · belum: ${siswa.filter((s) => { const tt = (s.tugas || [])[t.idx]; return !(tt && tt.target && tt.state !== null && tt.state >= 1); }).map((s) => s.absen + '. ' + s.nama).join(', ')}` : ''),
     };
   });
+
+  // Keterkaitan siswa↔tugas TIDAK digambar sebagai garis (terlalu padat);
+  // rincian per tugas ada di desc simpul siswa dan simpul tugas.
 
   siswa.forEach((s, si) => {
     (s.tugas || []).filter((t) => t.target).forEach((t) => {
@@ -46,8 +56,6 @@ export function buildEcosystem(data, opts = {}) {
       if (!tugas[t.idx]) return;
       const nilai = t.nilai !== null && t.nilai !== undefined ? ` · nilai ${t.nilai}` : ` · ${t.stateLabel}`;
       nodes['s' + (si + 1)].desc += `\n- T${ti}: ${t.judul}${nilai}${t.late ? ' (terlambat)' : ''}`;
-      // sisi: siswa dgn nilai -> tugas; siswa belum -> putus (dash) agar beda visual
-      lines.push(t.nilai !== null && t.nilai !== undefined ? `  s${si + 1} --> t${ti}` : `  s${si + 1} -.-> t${ti}`);
     });
   });
 
@@ -89,7 +97,7 @@ export function renderEcosystemFragment(data, opts = {}) {
   const webId = opts.webId || (k.slug || 'kelas');
   const src = opts.src || `../../data/guru/ecosystem-${k.slug || 'kelas'}.json`;
   return `<h2>Peta Ekosistem — ${esc(k.nama || 'Kelas')}</h2>
-<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di kiri, siswa dan tugas sebagai simpul. Klik simpul untuk rincian. Garis ganda (==&gt;) = terdaftar di kelas; panah penuh (→) = tugas sudah dinilai; panah putus-putus = belum dinilai/belum mengumpulkan.</p>
+<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di kiri; cabang atas = siswa, cabang bawah = tugas. Klik simpul untuk rincian (skor, status, tugas yang belum dikerjakan, umpan balik). Garis penuh = ada siswa yang mengumpulkan; garis putus-putus = belum ada submission sama sekali.</p>
 
 <div class="kg-eco">
 <ecosystem-web src="${esc(src)}" web="${esc(webId)}" node="kelas" data-layout="side" site-nav>

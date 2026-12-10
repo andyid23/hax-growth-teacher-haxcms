@@ -4,7 +4,7 @@
   ],
   "webs": {
     "kelas-tess": {
-      "mmd": "flowchart LR\n  kelas[\"Tess\"]\n  s1[\"1. Andy\"]\n  kelas ==> s1\n  s2[\"2. Andy\"]\n  kelas ==> s2\n  s3[\"3. blok\"]\n  kelas ==> s3\n  t1[\"T1\"]\n  t2[\"T2\"]\n  t3[\"T3\"]\n  t4[\"T4\"]\n  s1 -.-> t1\n  s1 -.-> t2\n  s1 -.-> t3\n  s1 --> t4\n  s2 -.-> t1\n  s2 -.-> t2\n  s2 -.-> t3\n  s2 -.-> t4\n  s3 --> t1\n  s3 -.-> t2\n  s3 -.-> t3\n  s3 --> t4",
+      "mmd": "flowchart LR\n  kelas[\"Tess\"]\n  s1[\"1. Andy\"]\n  kelas ==> s1\n  s2[\"2. Andy\"]\n  kelas ==> s2\n  s3[\"3. blok\"]\n  kelas ==> s3\n  t1[\"T1\"]\n  kelas -.-> t1\n  t2[\"T2\"]\n  kelas --> t2\n  t3[\"T3\"]\n  kelas --> t3\n  t4[\"T4\"]\n  kelas --> t4",
       "json": {
         "meta": {
           "name": "Ekosistem Tess",
@@ -35,16 +35,16 @@
             "status": "mengerjakan"
           },
           "t1": {
-            "desc": "Tugas 1: tes nilai via api · ALL_STUDENTS · status PUBLISHED"
+            "desc": "Tugas 1: tes nilai via api · ALL_STUDENTS · status PUBLISHED\n0/3 siswa sudah mengumpulkan · belum: 1. Andy Yulianto, 2. Andy Yulianto, 3. blok mtwit"
           },
           "t2": {
-            "desc": "Tugas 2: no absesn, nama, kelas · ALL_STUDENTS · status PUBLISHED"
+            "desc": "Tugas 2: no absesn, nama, kelas · ALL_STUDENTS · status PUBLISHED\n2/3 siswa sudah mengumpulkan · belum: 3. blok mtwit"
           },
           "t3": {
-            "desc": "Tugas 3: tesss · ALL_STUDENTS · status PUBLISHED"
+            "desc": "Tugas 3: tesss · ALL_STUDENTS · status PUBLISHED\n1/3 siswa sudah mengumpulkan · belum: 2. Andy Yulianto, 3. blok mtwit"
           },
           "t4": {
-            "desc": "Tugas 4: jkjkjk · ALL_STUDENTS · status PUBLISHED"
+            "desc": "Tugas 4: jkjkjk · ALL_STUDENTS · status PUBLISHED\n2/3 siswa sudah mengumpulkan · belum: 2. Andy Yulianto"
           }
         },
         "evidence": {},
