@@ -95,31 +95,57 @@ export function renderEcosystemFragment(data, opts = {}) {
   <nav slot="menu" class="sitemenu" aria-label="Site menu"><site-menu dark-mode></site-menu></nav>
 </ecosystem-web>
 
-<script type="module" src="https://esm.run/@haxtheweb/ecosystem-web"></script>
 <script>
 (function () {
+  var slug = '${esc(k.slug || 'kelas')}';
   var el = document.querySelector('ecosystem-web');
   if (!el) return;
-  var file = '${esc(src.replace(/^.*?data\//, 'data/'))}';
-  var cands = [el.getAttribute('src'), file];
-  try {
-    var meta = document.querySelector('meta[name="haxcms-base-path"]');
-    if (meta && meta.content) cands.push(meta.content.replace(/\\/?$/, '/') + file);
-    var seg = location.pathname.split('/').filter(Boolean)[0];
-    if (seg && seg.indexOf('.') === -1) cands.push('/' + seg + '/' + file);
-  } catch (e) {}
-  (function attempt(i) {
-    if (i >= cands.length) {
-      var p = document.createElement('p');
-      p.className = 'kg-hint';
-      p.innerHTML = '<strong>Bundle ekosistem tidak ditemukan.</strong> Dicoba: ' + cands.filter(Boolean).join(' · ') + '. Jalankan situs dari folder repo atau cek data/guru/.';
-      el.parentNode.insertBefore(p, el.nextSibling);
-      return;
-    }
-    fetch(cands[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { if (d && d.webs) el.setAttribute('src', cands[i]); else throw new Error('bundle'); })
-      .catch(function () { attempt(i + 1); });
-  })(0);
+  function base() {
+    var b = '';
+    try {
+      var m = document.querySelector('meta[name="haxcms-base-path"]');
+      if (m && m.content) b = m.content;
+    } catch (e) {}
+    return b;
+  }
+  function cands(file) {
+    var b = base();
+    var list = [file];
+    if (b) list.push((b.slice(-1) === '/' ? b : b + '/') + file);
+    try {
+      var seg = location.pathname.split('/').filter(Boolean)[0];
+      if (seg && seg.indexOf('.') === -1) list.push('/' + seg + '/' + file);
+    } catch (e) {}
+    list.push('../../' + file);
+    return list;
+  }
+  function fail(title, tried) {
+    var p = document.createElement('p');
+    p.className = 'kg-hint';
+    p.innerHTML = '<strong>' + title + '</strong> Dicoba: ' + tried.filter(Boolean).join(' · ') + '.';
+    el.parentNode.insertBefore(p, el.nextSibling);
+  }
+  var dataCands = cands('data/guru/ecosystem-' + slug + '.json').concat([el.getAttribute('src')].filter(Boolean));
+  var jsCands = cands('assets/ecosystem-web.bundle.js').concat(['https://esm.run/@haxtheweb/ecosystem-web']);
+  function setData() {
+    (function t(i) {
+      if (i >= dataCands.length) { fail('Bundle ekosistem tidak ditemukan.', dataCands); return; }
+      fetch(dataCands[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { if (d && d.webs) el.setAttribute('src', dataCands[i]); else throw 0; })
+        .catch(function () { t(i + 1); });
+    })(0);
+  }
+  function load(i) {
+    if (customElements.get('ecosystem-web')) { setData(); return; }
+    if (i >= jsCands.length) { fail('Komponen ecosystem-web gagal dimuat.', jsCands); return; }
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = jsCands[i];
+    s.onload = function () { setTimeout(function () { customElements.get('ecosystem-web') ? setData() : load(i + 1); }, 800); };
+    s.onerror = function () { load(i + 1); };
+    document.head.appendChild(s);
+  }
+  load(0);
 })();
 </script>
 
