@@ -1,0 +1,35 @@
+{
+  "id": "site-teacher-haxcms",
+  "title": "Konsol Guru — Penilaian Kelas",
+  "author": "Andy Yulianto",
+  "description": "Payload guru: daftar siswa (absen, nama, kelas), tugas, nilai, status mengerjakan. PRIVAT.",
+  "license": "private",
+  "metadata": {
+    "created": 1796920000,
+    "updated": 1796920000
+  },
+  "items": [
+    {
+      "id": "item-ea1de7c7-3c5e-4930-962c-3fcf0daca42c",
+      "indent": 0,
+      "location": "pages/item-ea1de7c7-3c5e-4930-962c-3fcf0daca42c/index.html",
+      "slug": "welcome",
+      "order": 0,
+      "parent": null,
+      "title": "Konsol Guru",
+      "description": "Beranda konsol guru",
+      "metadata": { "created": 1796920000, "updated": 1796920000 }
+    },
+    {
+      "id": "item-1645f2a9-cae6-455a-aaf0-79d5a61c8c8b",
+      "indent": 0,
+      "location": "pages/item-1645f2a9-cae6-455a-aaf0-79d5a61c8c8b/index.html",
+      "slug": "daftar-siswa",
+      "order": 1,
+      "parent": null,
+      "title": "Daftar Siswa — Tess",
+      "description": "Roster, tugas, nilai, status pengerjaan",
+      "metadata": { "created": 1796920000, "updated": 1796920000 }
+    }
+  ]
+}
