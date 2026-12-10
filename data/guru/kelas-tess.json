@@ -53,6 +53,10 @@
       "mengumpulkan": 3,
       "targetN": 4,
       "menunggu": 2,
+      "belum": [
+        "tes nilai via api"
+      ],
+      "catatan": null,
       "completionRate": 25,
       "tugas": [
         {
@@ -104,6 +108,12 @@
       "mengumpulkan": 1,
       "targetN": 4,
       "menunggu": 1,
+      "belum": [
+        "tes nilai via api",
+        "tesss",
+        "jkjkjk"
+      ],
+      "catatan": null,
       "completionRate": 0,
       "tugas": [
         {
@@ -155,6 +165,12 @@
       "mengumpulkan": 1,
       "targetN": 4,
       "menunggu": 0,
+      "belum": [
+        "tes nilai via api",
+        "no absesn, nama, kelas",
+        "tesss"
+      ],
+      "catatan": null,
       "completionRate": 25,
       "tugas": [
         {

@@ -25,7 +25,9 @@ function detail(s) {
     const v = t.nilai !== null && t.nilai !== undefined ? `<strong>${esc(t.nilai)}</strong>` : esc(t.stateLabel);
     return `<li><span>${esc(t.judul)}</span> — ${v}${t.late ? ' <span class="kg-late">⏰ terlambat</span>' : ''}</li>`;
   }).join('\n');
-  return `<details class="kg-stu"><summary><span class="kg-ab">${esc(s.absen)}.</span> ${esc(s.nama)} ${badge(s.status)}</summary><ul>${rows}</ul></details>`;
+  const belum = (s.belum || []).length ? `<p class="kg-hint">Belum mengerjakan: ${esc((s.belum || []).join(' · '))}</p>` : '';
+  const catatan = s.catatan ? `<p class="kg-hint">Umpan balik guru: ${esc(s.catatan)}</p>` : '';
+  return `<details class="kg-stu"><summary><span class="kg-ab">${esc(s.absen)}.</span> ${esc(s.nama)} ${badge(s.status)}</summary><ul>${rows}</ul>${belum}${catatan}</details>`;
 }
 
 export function renderFragment(data) {
@@ -132,9 +134,29 @@ ${siswa.map(detail).join('\n')}
       return '<details class="kg-stu"><summary><span class="kg-ab">' + esc(s.absen) + '.</span> ' + esc(s.nama) + ' ' + badge(s.status) + '</summary><ul>' + rows + '</ul></details>';
     }).join('');
   }
-  fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { if (d && d.schema === 'penilaian-guru/v1') render(d); })
-    .catch(function (e) { if (globalThis.console) console.warn('payload guru gagal dimuat:', e && e.message); });
+  var rel = '../../data/guru/${esc(k.slug || 'kelas')}.json';
+  var file = 'data/guru/${esc(k.slug || 'kelas')}.json';
+  var cands = [rel, file];
+  try {
+    var meta = document.querySelector('meta[name="haxcms-base-path"]');
+    if (meta && meta.content) cands.push(meta.content.replace(/\\/?$/, '/') + file);
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    if (seg && seg.indexOf('.') === -1) cands.push('/' + seg + '/' + file);
+  } catch (e) {}
+  function showError(tried) {
+    var box = document.getElementById('kg-cards');
+    if (box) box.innerHTML = '<div class="kg-card" style="grid-column:1/-1"><strong>Payload guru tidak ditemukan.</strong> Dicoba: ' + tried.join(' · ') + '. Jalankan situs dari folder repo (<code>python3 -m http.server</code>) atau cek path data/guru/.</div>';
+  }
+  (function attempt(i) {
+    if (i >= cands.length) { showError(cands); return; }
+    fetch(cands[i], { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      if (d && d.schema === 'penilaian-guru/v1') render(d);
+      else throw new Error('schema');
+    }).catch(function () { attempt(i + 1); });
+  })(0);
 })();
 </script>`;
 }

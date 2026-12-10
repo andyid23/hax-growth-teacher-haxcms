@@ -6,6 +6,32 @@
 </ecosystem-web>
 
 <script type="module" src="https://esm.run/@haxtheweb/ecosystem-web"></script>
+<script>
+(function () {
+  var el = document.querySelector('ecosystem-web');
+  if (!el) return;
+  var file = 'data/guru/ecosystem-kelas-tess.json';
+  var cands = [el.getAttribute('src'), file];
+  try {
+    var meta = document.querySelector('meta[name="haxcms-base-path"]');
+    if (meta && meta.content) cands.push(meta.content.replace(/\/?$/, '/') + file);
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    if (seg && seg.indexOf('.') === -1) cands.push('/' + seg + '/' + file);
+  } catch (e) {}
+  (function attempt(i) {
+    if (i >= cands.length) {
+      var p = document.createElement('p');
+      p.className = 'kg-hint';
+      p.innerHTML = '<strong>Bundle ekosistem tidak ditemukan.</strong> Dicoba: ' + cands.filter(Boolean).join(' · ') + '. Jalankan situs dari folder repo atau cek data/guru/.';
+      el.parentNode.insertBefore(p, el.nextSibling);
+      return;
+    }
+    fetch(cands[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && d.webs) el.setAttribute('src', cands[i]); else throw new Error('bundle'); })
+      .catch(function () { attempt(i + 1); });
+  })(0);
+})();
+</script>
 
 <h3>Ringkasan cepat</h3>
 <ul>

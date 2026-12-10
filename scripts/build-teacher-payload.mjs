@@ -43,6 +43,7 @@ export function buildTeacherPayload(input, config = {}) {
     const mengumpulkan = targetTugas.filter((t) => t.state !== null && t.state >= 1).length;
     const targetN = targetTugas.length;
     const menunggu = targetTugas.filter((t) => t.state === 1).length;
+    const belum = targetTugas.filter((t) => t.state === null || t.state === 0).map((t) => t.judul);
     const status = targetN > 0 && dinilai.length === targetN ? 'Tuntas'
       : menunggu > 0 ? 'Menunggu review'
       : mengumpulkan > 0 ? 'Sedang mengerjakan' : 'Belum mulai';
@@ -50,6 +51,7 @@ export function buildTeacherPayload(input, config = {}) {
       id: s.id, nama: namaMap[s.id] || null, absen: absenMap[s.id] ?? null,
       skor, level: levelOf(skor), status,
       selesai: `${mengumpulkan}/${targetN}`, mengumpulkan, targetN, menunggu,
+      belum, catatan: (config.catatanMap || {})[s.id] || null,
       completionRate: s.completionRate ?? null, tugas,
     };
   });

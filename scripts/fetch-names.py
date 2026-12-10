@@ -111,7 +111,7 @@ def main() -> None:
     ap.add_argument("--course-id", required=True, help="ID kelas (digit)")
     ap.add_argument("--course-name", default=None, help="nama kelas (default: dari API)")
     ap.add_argument("--slug", default=None, help="slug kelas (default: dari nama)")
-    ap.add_argument("--out", default="site/config.local.json", help="file output (mode 600)")
+    ap.add_argument("--out", default="config.local.json", help="file output (mode 600)")
     ap.add_argument("--absen-order", choices=["name", "roster"], default="name",
                     help="urutan nomor absen: nama (default) atau urutan API")
     args = ap.parse_args()

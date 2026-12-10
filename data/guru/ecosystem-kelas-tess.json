@@ -23,15 +23,15 @@
             "always": true
           },
           "s1": {
-            "desc": "Absen 1 · Andy Yulianto · skor 90 (mahir) · Menunggu review · selesai 3/4 · menunggu review 2\n- T1: tes nilai via api · Belum mengumpulkan\n- T2: no absesn, nama, kelas · Menunggu review\n- T3: tesss · Menunggu review\n- T4: jkjkjk · nilai 90",
+            "desc": "Absen 1 · Andy Yulianto · skor 90 (mahir) · Menunggu review · selesai 3/4 · menunggu review 2\nBelum mengerjakan: tes nilai via api\n- T1: tes nilai via api · Belum mengumpulkan\n- T2: no absesn, nama, kelas · Menunggu review\n- T3: tesss · Menunggu review\n- T4: jkjkjk · nilai 90",
             "status": "menunggu"
           },
           "s2": {
-            "desc": "Absen 2 · Andy Yulianto · skor - (belum) · Menunggu review · selesai 1/4 · menunggu review 1\n- T1: tes nilai via api · Belum mengumpulkan\n- T2: no absesn, nama, kelas · Menunggu review\n- T3: tesss · Belum mengumpulkan\n- T4: jkjkjk · Belum mengumpulkan",
+            "desc": "Absen 2 · Andy Yulianto · skor - (belum) · Menunggu review · selesai 1/4 · menunggu review 1\nBelum mengerjakan: tes nilai via api, tesss, jkjkjk\n- T1: tes nilai via api · Belum mengumpulkan\n- T2: no absesn, nama, kelas · Menunggu review\n- T3: tesss · Belum mengumpulkan\n- T4: jkjkjk · Belum mengumpulkan",
             "status": "menunggu"
           },
           "s3": {
-            "desc": "Absen 3 · blok mtwit · skor 48 (perlu-bimbingan) · Sedang mengerjakan · selesai 1/4 · menunggu review 0\n- T1: tes nilai via api · nilai 75\n- T2: no absesn, nama, kelas · Belum mengumpulkan\n- T3: tesss · Belum mengumpulkan\n- T4: jkjkjk · nilai 20",
+            "desc": "Absen 3 · blok mtwit · skor 48 (perlu-bimbingan) · Sedang mengerjakan · selesai 1/4 · menunggu review 0\nBelum mengerjakan: tes nilai via api, no absesn, nama, kelas, tesss\n- T1: tes nilai via api · nilai 75\n- T2: no absesn, nama, kelas · Belum mengumpulkan\n- T3: tesss · Belum mengumpulkan\n- T4: jkjkjk · nilai 20",
             "status": "mengerjakan"
           },
           "t1": {

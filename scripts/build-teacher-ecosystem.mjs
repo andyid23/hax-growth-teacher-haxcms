@@ -25,7 +25,9 @@ export function buildEcosystem(data, opts = {}) {
     lines.push(`  ${id}["${esc(s.absen)}. ${short(s.nama, 30)}"]`);
     lines.push(`  kelas --- ${id}`);
     nodes[id] = {
-      desc: `Absen ${s.absen} · ${s.nama} · skor ${s.skor === null ? '-' : s.skor} (${s.level}) · ${s.status} · selesai ${s.selesai} · menunggu review ${s.menunggu}`,
+      desc: `Absen ${s.absen} · ${s.nama} · skor ${s.skor === null ? '-' : s.skor} (${s.level}) · ${s.status} · selesai ${s.selesai} · menunggu review ${s.menunggu}` +
+        ((s.belum || []).length ? `\nBelum mengerjakan: ${s.belum.join(', ')}` : '') +
+        (s.catatan ? `\nUmpan balik guru: ${s.catatan}` : ''),
       status: s.status === 'Tuntas' ? 'tuntas' : s.status === 'Menunggu review' ? 'menunggu' : s.status === 'Sedang mengerjakan' ? 'mengerjakan' : 'belum',
     };
   });
@@ -94,6 +96,32 @@ export function renderEcosystemFragment(data, opts = {}) {
 </ecosystem-web>
 
 <script type="module" src="https://esm.run/@haxtheweb/ecosystem-web"></script>
+<script>
+(function () {
+  var el = document.querySelector('ecosystem-web');
+  if (!el) return;
+  var file = '${esc(src.replace(/^.*?data\//, 'data/'))}';
+  var cands = [el.getAttribute('src'), file];
+  try {
+    var meta = document.querySelector('meta[name="haxcms-base-path"]');
+    if (meta && meta.content) cands.push(meta.content.replace(/\\/?$/, '/') + file);
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    if (seg && seg.indexOf('.') === -1) cands.push('/' + seg + '/' + file);
+  } catch (e) {}
+  (function attempt(i) {
+    if (i >= cands.length) {
+      var p = document.createElement('p');
+      p.className = 'kg-hint';
+      p.innerHTML = '<strong>Bundle ekosistem tidak ditemukan.</strong> Dicoba: ' + cands.filter(Boolean).join(' · ') + '. Jalankan situs dari folder repo atau cek data/guru/.';
+      el.parentNode.insertBefore(p, el.nextSibling);
+      return;
+    }
+    fetch(cands[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && d.webs) el.setAttribute('src', cands[i]); else throw new Error('bundle'); })
+      .catch(function () { attempt(i + 1); });
+  })(0);
+})();
+</script>
 
 <h3>Ringkasan cepat</h3>
 <ul>
