@@ -22,7 +22,7 @@ export function buildEcosystem(data, opts = {}) {
 
   siswa.forEach((s, i) => {
     const id = 's' + (i + 1);
-    lines.push(`  ${id}["${esc(s.absen)}. ${short(s.nama, 22)}"]`);
+    lines.push(`  ${id}["${esc(s.absen)}. ${short((s.nama || '').split(' ')[0], 10)}"]`);
     lines.push(`  kelas ==> ${id}`);
     nodes[id] = {
       desc: `Absen ${s.absen} · ${s.nama} · skor ${s.skor === null ? '-' : s.skor} (${s.level}) · ${s.status} · selesai ${s.selesai} · menunggu review ${s.menunggu}` +
@@ -34,7 +34,7 @@ export function buildEcosystem(data, opts = {}) {
 
   tugas.forEach((t, i) => {
     const id = 't' + (i + 1);
-    lines.push(`  ${id}["T${i + 1}: ${short(t.judul, 28)}"]`);
+    lines.push(`  ${id}["T${i + 1}"]`);
     nodes[id] = {
       desc: `Tugas ${i + 1}: ${t.judul} · ${t.assigneeMode} · status ${t.state || '-'}${t.due ? ' · due ' + t.due : ''}`,
     };
@@ -98,9 +98,9 @@ export function renderEcosystemFragment(data, opts = {}) {
 </div>
 
 <style>
-.kg-eco{width:100%;min-height:620px;margin:18px 0}
-.kg-eco ecosystem-web{display:block;width:100%;height:620px}
-@media (max-width:700px){.kg-eco,.kg-eco ecosystem-web{height:760px}}
+.kg-eco{width:100%;min-height:520px;margin:18px 0}
+.kg-eco ecosystem-web{display:block;width:100%;height:520px}
+@media (max-width:700px){.kg-eco,.kg-eco ecosystem-web{height:680px}}
 </style>
 
 <script>
