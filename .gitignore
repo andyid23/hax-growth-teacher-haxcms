@@ -1,0 +1,4 @@
+config.local.json
+data/guru/*.local.json
+.payload_hmac_secret
+node_modules/
