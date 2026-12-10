@@ -1,27 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>create</title>
+    <title>Konsol Guru — Penilaian Kelas Tess</title>
     <link>https://localhost/create/</link>
-    <description>own course</description>
+    <description>Situs HAXcms privat guru: daftar siswa (absen, nama lengkap), tugas, nilai, status pengerjaan — payload penilaian-guru/v1</description>
     <copyright>Copyright (C) 2026 https://localhost/create</copyright>
     <language>en-us</language>
     <lastBuildDate>Thu, 10 Dec 2026 17:39:01 GMT</lastBuildDate>
     <generator>HAXcms NodeJS</generator>
     <atom:link href="https://localhost/create/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Welcome to create</title>
+      <title>Konsol Guru — Penilaian Kelas Tess</title>
       <link>https://localhost/create/welcome</link>
-      <description>Welcome to your new HAX site! Click edit on the top bar to get started What can I do? We&apos;ve got a ton of blocks that are easy to use and get a lot done with little effort, so much in fact we made a little video exploring some of them! Here&apos;s a list of just a few things to get started, or if your a pro, delete this content and have fun! Edit this content by hitting &quot;Edit page&quot; above Hit enter in a paragraph of text to add another one Click &quot;Merlin&quot; to see a list of all the things you can do Tr...</description>
+      <description>Konsol Guru — Penilaian Kelas Situs HAXcms privat untuk guru. Struktur mengikuti pola hax.cloud dan hax-growth-haxcms : site.json (daftar halaman) + pages/item-&amp;lt;uuid&amp;gt;/ (konten) + data/ (payload JSON). Theme &amp;amp; navigasi ditangani HAXcms; konten tetap portabel. Halaman ini memuat nama siswa dan nilai. Jalankan lokal ( python3 -m http.server ) atau di balik autentikasi. Jangan aktifkan GitHub Pages untuk repo ini. Kelas Tess Daftar Siswa — Tess — absen, nama lengkap, tugas, nilai, statu...</description>
       <guid>https://localhost/create/welcome</guid>
       <pubDate>Thu, 10 Dec 2026 17:39:01 GMT</pubDate>
     </item>
     <item>
       <title>Daftar Siswa — Tess</title>
       <link>https://localhost/create/daftar-siswa-tess</link>
-      <description>content/daftar-siswa.html</description>
+      <description>Daftar Siswa — Tess Kelas Tess · Guru: Abu Wildan Andy · ID 403591003383 · dibangun 2026-12-10T10:03:07Z 3 Siswa 4 Tugas 69 Rata-rata kelas 0 Tuntas 3 Menunggu review No Nama T1 T2 T3 T4 Selesai Rata² Status 1 Andy Yulianto · ⏳ ⏳ 90 3/4 90 Menunggu review 2 Andy Yulianto · ⏳ · · 1/4 – Menunggu review 3 blok mtwit 75 · · 20 1/4 48 Sedang mengerjakan Angka = nilai · ⏳ menunggu review · ✓ dinilai · · belum mengumpulkan · ↩ dikembalikan siswa · – tidak ditugaskan · ⏰ terlambat Rincian per siswa 1...</description>
       <guid>https://localhost/create/daftar-siswa-tess</guid>
       <pubDate>Thu, 10 Dec 2026 17:40:13 GMT</pubDate>
+    </item>
+    <item>
+      <title>Peta Ekosistem — Tess</title>
+      <link>https://localhost/create/ekosistem-kelas-tess</link>
+      <description></description>
+      <guid>https://localhost/create/ekosistem-kelas-tess</guid>
+      <pubDate>Thu, 10 Dec 2026 18:01:14 GMT</pubDate>
     </item>
   </channel>
 </rss>

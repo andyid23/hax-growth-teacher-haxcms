@@ -19,6 +19,7 @@ Item saat ini:
 |---|---|---|
 | `item-add140fd-e17d-4e9c-a863-c88e490335bb` | `welcome` | Konsol Guru — Penilaian Kelas Tess |
 | `item-4c0a0b70-dd46-455d-becd-2a7f7deeb476` | `daftar-siswa-tess` | Daftar Siswa — Tess |
+| `item-01c86e5b-8828-4ba8-bdb5-4a3083d8304f` | `ekosistem-kelas-tess` | Peta Ekosistem — Tess (`<ecosystem-web>`) |
 
 > ⚠️ **PRIVAT** — memuat nama siswa + nilai. Jangan aktifkan GitHub Pages (workflow Pages sudah dihapus dari repo ini). Jalankan lokal atau di balik autentikasi.
 
@@ -51,6 +52,28 @@ cp content/daftar-siswa.html pages/item-4c0a0b70-dd46-455d-becd-2a7f7deeb476/ind
 
 # 5. halaman baru (jika perlu) tetap via CLI:
 hax site node:add --title="Kelas Baru" --slug=kelas-baru --y --no-i
+```
+
+## Peta ekosistem (`<ecosystem-web>`)
+
+Halaman `ekosistem-kelas-tess` memakai komponen ekosistem HAX seperti di [hax.cloud/ecosystem](https://www.hax.cloud/ecosystem): `<ecosystem-web src="../../data/guru/ecosystem-kelas-tess.json" web="kelas-tess" node="kelas" data-layout="side" site-nav>` + `<nav slot="menu"><site-menu></nav>`.
+
+Bundle `data/guru/ecosystem-kelas-tess.json` mengikuti bentuk [ecosystem-webs.json](https://www.hax.cloud/ecosystem-webs.json):
+
+```json
+{"order":["kelas-tess"],"webs":{"kelas-tess":{"mmd":"flowchart TD …","json":{"meta":{…,"statusLabels":{…}},"nodes":{…},"evidence":{},"tours":[…]}}},"images":{},"icons":{},"slugs":{},"layers":{}}
+```
+
+- **Garis** didefinisikan di `mmd` (Mermaid): `kelas --- sN` (siswa), `sN --> tM` (sudah dinilai), `sN -.-> tM` (belum dinilai/belum mengumpulkan).
+- **Rincian simpul** ada di `json.nodes[id].desc` (skor, status, selesai, per tugas) + `status` (`tuntas`/`menunggu`/`mengerjakan`/`belum`); `tours` memberi tur ringkas.
+- Komponen dimuat dari CDN: `<script type="module" src="https://esm.run/@haxtheweb/ecosystem-web">`.
+
+Regenerasi:
+
+```bash
+node scripts/build-teacher-ecosystem.mjs data/guru/kelas-tess.json \
+  data/guru/ecosystem-kelas-tess.json content/ekosistem-kelas-tess.html
+cp content/ekosistem-kelas-tess.html pages/item-01c86e5b-8828-4ba8-bdb5-4a3083d8304f/index.html
 ```
 
 ## Skema `penilaian-guru/v1`
