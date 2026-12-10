@@ -1,0 +1,17 @@
+{
+  "id": "item-4c0a0b70-dd46-455d-becd-2a7f7deeb476",
+  "indent": 0,
+  "location": "pages/item-4c0a0b70-dd46-455d-becd-2a7f7deeb476/index.json",
+  "slug": "daftar-siswa-tess",
+  "order": 0,
+  "parent": null,
+  "title": "Daftar Siswa — Tess",
+  "description": "",
+  "metadata": {
+    "created": 1796924413,
+    "updated": 1796924413,
+    "images": [],
+    "videos": []
+  },
+  "content": "content/daftar-siswa.html"
+}

@@ -1,0 +1,7 @@
+# https://www.rfc-editor.org/rfc/rfc9116
+Contact: https://github.com/haxtheweb/issues/security/advisories
+Contact: mailto:hax@psu.edu
+Expires: 2027-06-08T17:39:01.168Z
+Canonical: https://localhost/_sites/create/.well-known/security.txt
+Policy: https://github.com/haxtheweb/issues/blob/master/SECURITY.md
+Preferred-Languages: en

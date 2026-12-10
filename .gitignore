@@ -1,4 +1,11 @@
+.DS_Store
+node_modules
+dist
+yarn.lock
+!custom/build
+!build/es6/node_modules
+!build/es6/node_modules/**
+# data lokal guru (nama asli)
 config.local.json
 data/guru/*.local.json
 .payload_hmac_secret
-node_modules/
