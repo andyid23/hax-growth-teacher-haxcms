@@ -6,7 +6,7 @@
     "slug": "kelas-tess",
     "guru": "Abu Wildan Andy"
   },
-  "generated": "2026-12-10T10:03:07Z",
+  "generated": "2026-12-11T00:14:26Z",
   "tugas": [
     {
       "idx": 0,
@@ -18,7 +18,7 @@
     },
     {
       "idx": 1,
-      "judul": "no absesn, nama, kelas",
+      "judul": "jkjkjk",
       "due": null,
       "state": "PUBLISHED",
       "assigneeMode": "ALL_STUDENTS",
@@ -26,7 +26,7 @@
     },
     {
       "idx": 2,
-      "judul": "tesss",
+      "judul": "no absesn, nama, kelas",
       "due": null,
       "state": "PUBLISHED",
       "assigneeMode": "ALL_STUDENTS",
@@ -34,7 +34,7 @@
     },
     {
       "idx": 3,
-      "judul": "jkjkjk",
+      "judul": "tesss",
       "due": null,
       "state": "PUBLISHED",
       "assigneeMode": "ALL_STUDENTS",
@@ -46,15 +46,70 @@
       "id": "stu-dab55319bbdd",
       "nama": "Andy Yulianto",
       "absen": 1,
-      "skor": 90,
-      "level": "mahir",
+      "skor": 50,
+      "level": "perlu-bimbingan",
       "status": "Menunggu review",
-      "selesai": "3/4",
-      "mengumpulkan": 3,
+      "selesai": "4/4",
+      "mengumpulkan": 4,
       "targetN": 4,
       "menunggu": 2,
+      "belum": [],
+      "catatan": null,
+      "completionRate": 50,
+      "tugas": [
+        {
+          "idx": 0,
+          "judul": "tes nilai via api",
+          "target": true,
+          "state": 2,
+          "stateLabel": "Sudah dinilai",
+          "nilai": 10,
+          "late": false
+        },
+        {
+          "idx": 1,
+          "judul": "jkjkjk",
+          "target": true,
+          "state": 2,
+          "stateLabel": "Sudah dinilai",
+          "nilai": 90,
+          "late": false
+        },
+        {
+          "idx": 2,
+          "judul": "no absesn, nama, kelas",
+          "target": true,
+          "state": 1,
+          "stateLabel": "Menunggu review",
+          "nilai": null,
+          "late": false
+        },
+        {
+          "idx": 3,
+          "judul": "tesss",
+          "target": true,
+          "state": 1,
+          "stateLabel": "Menunggu review",
+          "nilai": null,
+          "late": false
+        }
+      ]
+    },
+    {
+      "id": "stu-6919c9fb0af9",
+      "nama": "Andy Yulianto",
+      "absen": 2,
+      "skor": null,
+      "level": "belum",
+      "status": "Sedang mengerjakan",
+      "selesai": "1/4",
+      "mengumpulkan": 1,
+      "targetN": 4,
+      "menunggu": 0,
       "belum": [
-        "tes nilai via api"
+        "tes nilai via api",
+        "jkjkjk",
+        "tesss"
       ],
       "catatan": null,
       "completionRate": 25,
@@ -70,82 +125,25 @@
         },
         {
           "idx": 1,
-          "judul": "no absesn, nama, kelas",
+          "judul": "jkjkjk",
           "target": true,
-          "state": 1,
-          "stateLabel": "Menunggu review",
+          "state": 0,
+          "stateLabel": "Belum mengumpulkan",
           "nilai": null,
           "late": false
         },
         {
           "idx": 2,
-          "judul": "tesss",
-          "target": true,
-          "state": 1,
-          "stateLabel": "Menunggu review",
-          "nilai": null,
-          "late": false
-        },
-        {
-          "idx": 3,
-          "judul": "jkjkjk",
+          "judul": "no absesn, nama, kelas",
           "target": true,
           "state": 2,
           "stateLabel": "Sudah dinilai",
-          "nilai": 90,
-          "late": false
-        }
-      ]
-    },
-    {
-      "id": "stu-6919c9fb0af9",
-      "nama": "Andy Yulianto",
-      "absen": 2,
-      "skor": null,
-      "level": "belum",
-      "status": "Menunggu review",
-      "selesai": "1/4",
-      "mengumpulkan": 1,
-      "targetN": 4,
-      "menunggu": 1,
-      "belum": [
-        "tes nilai via api",
-        "tesss",
-        "jkjkjk"
-      ],
-      "catatan": null,
-      "completionRate": 0,
-      "tugas": [
-        {
-          "idx": 0,
-          "judul": "tes nilai via api",
-          "target": true,
-          "state": 0,
-          "stateLabel": "Belum mengumpulkan",
-          "nilai": null,
-          "late": false
-        },
-        {
-          "idx": 1,
-          "judul": "no absesn, nama, kelas",
-          "target": true,
-          "state": 1,
-          "stateLabel": "Menunggu review",
-          "nilai": null,
-          "late": false
-        },
-        {
-          "idx": 2,
-          "judul": "tesss",
-          "target": true,
-          "state": 0,
-          "stateLabel": "Belum mengumpulkan",
           "nilai": null,
           "late": false
         },
         {
           "idx": 3,
-          "judul": "jkjkjk",
+          "judul": "tesss",
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
@@ -184,6 +182,15 @@
         },
         {
           "idx": 1,
+          "judul": "jkjkjk",
+          "target": true,
+          "state": 2,
+          "stateLabel": "Sudah dinilai",
+          "nilai": 20,
+          "late": false
+        },
+        {
+          "idx": 2,
           "judul": "no absesn, nama, kelas",
           "target": true,
           "state": 0,
@@ -192,21 +199,12 @@
           "late": false
         },
         {
-          "idx": 2,
+          "idx": 3,
           "judul": "tesss",
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
           "nilai": null,
-          "late": false
-        },
-        {
-          "idx": 3,
-          "judul": "jkjkjk",
-          "target": true,
-          "state": 2,
-          "stateLabel": "Sudah dinilai",
-          "nilai": 20,
           "late": false
         }
       ]
@@ -215,10 +213,10 @@
   "ringkasan": {
     "siswa": 3,
     "tugas": 4,
-    "rataKelas": 69,
+    "rataKelas": 49,
     "tuntas": 0,
-    "menungguReview": 3,
-    "belumMengumpulkan": 7
+    "menungguReview": 2,
+    "belumMengumpulkan": 6
   },
   "catatan": "Data lokal guru — berisi nama. Jangan publikasikan; simpan namaMap di config.local.json (gitignored)."
 }
