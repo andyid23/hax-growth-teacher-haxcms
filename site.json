@@ -23,9 +23,9 @@
       }
     },
     "theme": {
-      "element": "clean-one",
-      "path": "@haxtheweb/clean-one/clean-one.js",
-      "name": "Clean One",
+ "element": "ecosystem-theme",
+ "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
+ "name": "Ecosystem",
       "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
       "description": "Start with a blank site using the Clean One",
       "category": [
