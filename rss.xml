@@ -26,9 +26,16 @@
     <item>
       <title>Peta Ekosistem — Tess</title>
       <link>https://localhost/create/ekosistem-kelas-tess</link>
-      <description></description>
+      <description>Peta Ekosistem — Tess Graf ekosistem kelas dari komponen ecosystem-web : kelas di kiri; cabang atas = siswa, cabang bawah = tugas. Klik simpul untuk rincian (skor, status, tugas yang belum dikerjakan, umpan balik). Garis penuh = ada siswa yang mengumpulkan; garis putus-putus = belum ada submission sama sekali. .kg-eco{width:100%;min-height:760px;margin:18px 0} .kg-eco ecosystem-web{display:block;width:100%;height:760px} @media (max-width:700px){.kg-eco,.kg-eco ecosystem-web{height:900px}} (fu...</description>
       <guid>https://localhost/create/ekosistem-kelas-tess</guid>
       <pubDate>Thu, 10 Dec 2026 18:01:14 GMT</pubDate>
+    </item>
+    <item>
+      <title>Daftar Siswa — Tess</title>
+      <link>https://localhost/create/daftar-kelas-tess</link>
+      <description></description>
+      <guid>https://localhost/create/daftar-kelas-tess</guid>
+      <pubDate>Fri, 11 Dec 2026 00:15:35 GMT</pubDate>
     </item>
   </channel>
 </rss>

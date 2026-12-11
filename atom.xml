@@ -100,15 +100,15 @@
 <details class="kg-stu"><summary><span class="kg-ab">1.</span> Andy Yulianto <span class="kg-badge warn">Menunggu review</span></summary><ul><li><span>tes nilai via api</span> — Belum mengumpulkan</li>
 <li><span>no absesn, nama, kelas</span> — Menunggu review</li>
 <li><span>tesss</span> — Menunggu review</li>
-<li><span>jkjkjk</span> — <strong>90</strong></li></ul></details>
+<li><span>jkjkjk</span> — <strong>90</strong></li></ul><p class="kg-hint">Belum mengerjakan: tes nilai via api</p></details>
 <details class="kg-stu"><summary><span class="kg-ab">2.</span> Andy Yulianto <span class="kg-badge warn">Menunggu review</span></summary><ul><li><span>tes nilai via api</span> — Belum mengumpulkan</li>
 <li><span>no absesn, nama, kelas</span> — Menunggu review</li>
 <li><span>tesss</span> — Belum mengumpulkan</li>
-<li><span>jkjkjk</span> — Belum mengumpulkan</li></ul></details>
+<li><span>jkjkjk</span> — Belum mengumpulkan</li></ul><p class="kg-hint">Belum mengerjakan: tes nilai via api · tesss · jkjkjk</p></details>
 <details class="kg-stu"><summary><span class="kg-ab">3.</span> blok mtwit <span class="kg-badge mid">Sedang mengerjakan</span></summary><ul><li><span>tes nilai via api</span> — <strong>75</strong></li>
 <li><span>no absesn, nama, kelas</span> — Belum mengumpulkan</li>
 <li><span>tesss</span> — Belum mengumpulkan</li>
-<li><span>jkjkjk</span> — <strong>20</strong></li></ul></details>
+<li><span>jkjkjk</span> — <strong>20</strong></li></ul><p class="kg-hint">Belum mengerjakan: tes nilai via api · no absesn, nama, kelas · tesss</p></details>
 </div>
 
 <p class="kg-hint">Payload JSON: <a href="../../data/guru/kelas-tess.json">data/guru/kelas-tess.json</a> — dimuat ulang otomatis oleh halaman ini.</p>
@@ -174,9 +174,29 @@
       return '<details class="kg-stu"><summary><span class="kg-ab">' + esc(s.absen) + '.</span> ' + esc(s.nama) + ' ' + badge(s.status) + '</summary><ul>' + rows + '</ul></details>';
     }).join('');
   }
-  fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { if (d && d.schema === 'penilaian-guru/v1') render(d); })
-    .catch(function (e) { if (globalThis.console) console.warn('payload guru gagal dimuat:', e && e.message); });
+  var rel = '../../data/guru/kelas-tess.json';
+  var file = 'data/guru/kelas-tess.json';
+  var cands = [rel, file];
+  try {
+    var meta = document.querySelector('meta[name="haxcms-base-path"]');
+    if (meta && meta.content) cands.push(meta.content.replace(/\/?$/, '/') + file);
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    if (seg && seg.indexOf('.') === -1) cands.push('/' + seg + '/' + file);
+  } catch (e) {}
+  function showError(tried) {
+    var box = document.getElementById('kg-cards');
+    if (box) box.innerHTML = '<div class="kg-card" style="grid-column:1/-1"><strong>Payload guru tidak ditemukan.</strong> Dicoba: ' + tried.join(' · ') + '. Jalankan situs dari folder repo (<code>python3 -m http.server</code>) atau cek path data/guru/.</div>';
+  }
+  (function attempt(i) {
+    if (i >= cands.length) { showError(cands); return; }
+    fetch(cands[i], { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      if (d && d.schema === 'penilaian-guru/v1') render(d);
+      else throw new Error('schema');
+    }).catch(function () { attempt(i + 1); });
+  })(0);
 })();
 </script> ]]>
     </content>
@@ -188,6 +208,94 @@
     <published>2026-12-10T18:01:14.000Z</published>
     <summary></summary>
     <link href="https://localhost/create/ekosistem-kelas-tess"/>
+    
+    <content type="html">
+      <![CDATA[ <h2>Peta Ekosistem — Tess</h2>
+<p>Graf ekosistem kelas dari <a href="https://www.hax.cloud/ecosystem">komponen <code>ecosystem-web</code></a>: kelas di kiri; cabang atas = siswa, cabang bawah = tugas. Klik simpul untuk rincian (skor, status, tugas yang belum dikerjakan, umpan balik). Garis penuh = ada siswa yang mengumpulkan; garis putus-putus = belum ada submission sama sekali.</p>
+
+<div class="kg-eco">
+<ecosystem-web src="../../data/guru/ecosystem-kelas-tess.json" web="kelas-tess" node="kelas" data-layout="below" site-nav>
+  <nav slot="menu" class="sitemenu" aria-label="Site menu"><site-menu dark-mode></site-menu></nav>
+</ecosystem-web>
+</div>
+
+<style>
+.kg-eco{width:100%;min-height:760px;margin:18px 0}
+.kg-eco ecosystem-web{display:block;width:100%;height:760px}
+@media (max-width:700px){.kg-eco,.kg-eco ecosystem-web{height:900px}}
+</style>
+
+<script>
+(function () {
+  var slug = 'kelas-tess';
+  var el = document.querySelector('ecosystem-web');
+  if (!el) return;
+  function base() {
+    var b = '';
+    try {
+      var m = document.querySelector('meta[name="haxcms-base-path"]');
+      if (m && m.content) b = m.content;
+    } catch (e) {}
+    return b;
+  }
+  function cands(file) {
+    var b = base();
+    var list = [file];
+    if (b) list.push((b.slice(-1) === '/' ? b : b + '/') + file);
+    try {
+      var seg = location.pathname.split('/').filter(Boolean)[0];
+      if (seg && seg.indexOf('.') === -1) list.push('/' + seg + '/' + file);
+    } catch (e) {}
+    list.push('../../' + file);
+    return list;
+  }
+  function fail(title, tried) {
+    var p = document.createElement('p');
+    p.className = 'kg-hint';
+    p.innerHTML = '<strong>' + title + '</strong> Dicoba: ' + tried.filter(Boolean).join(' · ') + '.';
+    el.parentNode.insertBefore(p, el.nextSibling);
+  }
+  var dataCands = cands('data/guru/ecosystem-' + slug + '.json').concat([el.getAttribute('src')].filter(Boolean));
+  var jsCands = cands('assets/ecosystem-web.bundle.js').concat(['https://esm.run/@haxtheweb/ecosystem-web']);
+  function setData() {
+    (function t(i) {
+      if (i >= dataCands.length) { fail('Bundle ekosistem tidak ditemukan.', dataCands); return; }
+      fetch(dataCands[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { if (d && d.webs) el.setAttribute('src', dataCands[i]); else throw 0; })
+        .catch(function () { t(i + 1); });
+    })(0);
+  }
+  function load(i) {
+    if (customElements.get('ecosystem-web')) { setData(); return; }
+    if (i >= jsCands.length) { fail('Komponen ecosystem-web gagal dimuat.', jsCands); return; }
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = jsCands[i];
+    s.onload = function () { setTimeout(function () { customElements.get('ecosystem-web') ? setData() : load(i + 1); }, 800); };
+    s.onerror = function () { load(i + 1); };
+    document.head.appendChild(s);
+  }
+  load(0);
+})();
+</script>
+
+<h3>Ringkasan cepat</h3>
+<ul>
+  <li>3 siswa · 4 tugas · rata-rata kelas 69</li>
+  <li>0 tuntas · 3 menunggu review · 7 submission belum masuk</li>
+  <li>Payload: <a href="../../data/guru/ecosystem-kelas-tess.json">data/guru/ecosystem-kelas-tess.json</a> · tabel lengkap di <a href="daftar-siswa-tess">Daftar Siswa — Tess</a></li>
+</ul>
+
+<noscript><p>Tampilan graf memerlukan JavaScript. Tabel data tetap tersedia di halaman Daftar Siswa.</p></noscript> ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Daftar Siswa — Tess</title>
+    <id>item-ecf6e580-29f7-43d7-b4db-d16fc2964777</id>
+    <updated>2026-12-11T00:15:35.000Z</updated>
+    <published>2026-12-11T00:15:35.000Z</published>
+    <summary></summary>
+    <link href="https://localhost/create/daftar-kelas-tess"/>
     
     <content type="html">
       <![CDATA[ <p></p> ]]>
