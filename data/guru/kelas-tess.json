@@ -99,8 +99,8 @@
       "id": "stu-6919c9fb0af9",
       "nama": "Andy Yulianto",
       "absen": 2,
-      "skor": null,
-      "level": "belum",
+      "skor": 10,
+      "level": "perlu-bimbingan",
       "status": "Sedang mengerjakan",
       "selesai": "1/4",
       "mengumpulkan": 1,
@@ -120,7 +120,7 @@
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
-          "nilai": null,
+          "nilai": 10,
           "late": false
         },
         {
@@ -129,7 +129,7 @@
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
-          "nilai": null,
+          "nilai": 10,
           "late": false
         },
         {
@@ -147,7 +147,7 @@
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
-          "nilai": null,
+          "nilai": 10,
           "late": false
         }
       ]
@@ -156,7 +156,7 @@
       "id": "stu-3ed65f59454b",
       "nama": "blok mtwit",
       "absen": 3,
-      "skor": 48,
+      "skor": 29,
       "level": "perlu-bimbingan",
       "status": "Sedang mengerjakan",
       "selesai": "1/4",
@@ -195,7 +195,7 @@
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
-          "nilai": null,
+          "nilai": 10,
           "late": false
         },
         {
@@ -204,7 +204,7 @@
           "target": true,
           "state": 0,
           "stateLabel": "Belum mengumpulkan",
-          "nilai": null,
+          "nilai": 10,
           "late": false
         }
       ]
@@ -213,7 +213,7 @@
   "ringkasan": {
     "siswa": 3,
     "tugas": 4,
-    "rataKelas": 49,
+    "rataKelas": 30,
     "tuntas": 0,
     "menungguReview": 2,
     "belumMengumpulkan": 6

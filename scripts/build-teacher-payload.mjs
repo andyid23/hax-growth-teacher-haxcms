@@ -30,7 +30,9 @@ export function buildTeacherPayload(input, config = {}) {
     const tugas = works.map((w) => {
       const isTarget = target.has(w.idx);
       const state = stBy.has(w.idx) ? stBy.get(w.idx) : null;
-      const nilai = grBy.has(w.idx) ? grBy.get(w.idx) : null;
+      // Tidak mengumpulkan (belum/tidak ada submission) -> nilai otomatis 10.
+      const nilai = grBy.has(w.idx) ? grBy.get(w.idx)
+        : (isTarget && (state === null || state === 0) ? 10 : null);
       return {
         idx: w.idx, judul: w.judul, target: isTarget,
         state, stateLabel: isTarget ? STATE[state] ?? STATE[0] : 'Tidak ditugaskan',
@@ -44,7 +46,9 @@ export function buildTeacherPayload(input, config = {}) {
     const targetN = targetTugas.length;
     const menunggu = targetTugas.filter((t) => t.state === 1).length;
     const belum = targetTugas.filter((t) => t.state === null || t.state === 0).map((t) => t.judul);
-    const status = targetN > 0 && dinilai.length === targetN ? 'Tuntas'
+    // Status berbasis submission (bukan nilai — nilai 10 otomatis bukan tuntas).
+    const belumN = belum.length;
+    const status = targetN > 0 && belumN === 0 && menunggu === 0 ? 'Tuntas'
       : menunggu > 0 ? 'Menunggu review'
       : mengumpulkan > 0 ? 'Sedang mengerjakan' : 'Belum mulai';
     return {

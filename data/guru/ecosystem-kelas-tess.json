@@ -19,7 +19,7 @@
         },
         "nodes": {
           "kelas": {
-            "desc": "Kelas Tess (ID 403591003383) — guru Abu Wildan Andy · 3 siswa · 4 tugas · rata-rata 49",
+            "desc": "Kelas Tess (ID 403591003383) — guru Abu Wildan Andy · 3 siswa · 4 tugas · rata-rata 30",
             "always": true
           },
           "s1": {
@@ -27,11 +27,11 @@
             "status": "menunggu"
           },
           "s2": {
-            "desc": "Absen 2 · Andy Yulianto · skor - (belum) · Sedang mengerjakan · selesai 1/4 · menunggu review 0\nBelum mengerjakan: tes nilai via api, jkjkjk, tesss\n- T1: tes nilai via api · Belum mengumpulkan\n- T2: jkjkjk · Belum mengumpulkan\n- T3: no absesn, nama, kelas · Sudah dinilai\n- T4: tesss · Belum mengumpulkan",
+            "desc": "Absen 2 · Andy Yulianto · skor 10 (perlu-bimbingan) · Sedang mengerjakan · selesai 1/4 · menunggu review 0\nBelum mengerjakan: tes nilai via api, jkjkjk, tesss\n- T1: tes nilai via api · nilai 10\n- T2: jkjkjk · nilai 10\n- T3: no absesn, nama, kelas · Sudah dinilai\n- T4: tesss · nilai 10",
             "status": "mengerjakan"
           },
           "s3": {
-            "desc": "Absen 3 · blok mtwit · skor 48 (perlu-bimbingan) · Sedang mengerjakan · selesai 1/4 · menunggu review 0\nBelum mengerjakan: tes nilai via api, no absesn, nama, kelas, tesss\n- T1: tes nilai via api · nilai 75\n- T2: jkjkjk · nilai 20\n- T3: no absesn, nama, kelas · Belum mengumpulkan\n- T4: tesss · Belum mengumpulkan",
+            "desc": "Absen 3 · blok mtwit · skor 29 (perlu-bimbingan) · Sedang mengerjakan · selesai 1/4 · menunggu review 0\nBelum mengerjakan: tes nilai via api, no absesn, nama, kelas, tesss\n- T1: tes nilai via api · nilai 75\n- T2: jkjkjk · nilai 20\n- T3: no absesn, nama, kelas · nilai 10\n- T4: tesss · nilai 10",
             "status": "mengerjakan"
           },
           "t1": {
@@ -55,7 +55,7 @@
             "message": "Kelas Tess: 3 siswa, 4 tugas.",
             "scenes": [
               {
-                "caption": "Kelas Tess: 3 siswa, rata-rata 49, 2 menunggu review.",
+                "caption": "Kelas Tess: 3 siswa, rata-rata 30, 2 menunggu review.",
                 "nodes": [
                   "kelas"
                 ]
